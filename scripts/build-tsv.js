@@ -26,7 +26,7 @@ function initRadicalDB() {
   );
   const dict = {};
   const csv = Deno.readTextFileSync("data/radicals1.csv");
-  csv.trimEnd().split("\n").forEach((line) => {
+  csv.split("\n").forEach((line) => {
     const [kanji, component, componentYomi, name, yomi] = line.split(",");
     dict[kanji] = { component, componentYomi, name, yomi };
   });
@@ -47,13 +47,24 @@ function initRadicalDB() {
 function initIDSDB() {
   const dict = {};
   const csv = Deno.readTextFileSync("data/ids.csv");
-  csv.trimEnd().split("\n").forEach((line) => {
+  csv.split("\n").forEach((line) => {
     const [kanji, idsList] = line.split(",");
     dict[kanji] = idsList;
   });
   return dict;
 }
 
+function initUnihanDB() {
+  const dict = {};
+  const tsv = Deno.readTextFileSync("data/unihan.tsv");
+  tsv.split("\n").forEach((line) => {
+    const arr = line.split("\t");
+    const kanji = arr[0];
+    const unihanList = arr.slice(1);
+    dict[kanji] = unihanList;
+  });
+  return dict;
+}
 
 function getStrokes(kanji, grade) {
   if (0 <= grade && grade <= 9) {
@@ -112,7 +123,7 @@ function initGradedVocabs() {
   const kanjiRegexp = /[\u3400-\u9FFF\uF900-\uFAFF\u{20000}-\u{2FFFF}]/u;
   const filepath = "graded-vocab-ja/dist/all.csv";
   const text = Deno.readTextFileSync(filepath);
-  for (const line of text.trimEnd().split("\n")) {
+  for (const line of text.split("\n")) {
     const word = line.split(",")[0];
     if (word.includes("々")) continue;
     const kanjis = Array.from(word).filter((char) => kanjiRegexp.test(char));
@@ -138,7 +149,7 @@ function initGradedIdioms() {
   const kanjiRegexp = /[\u3400-\u9FFF\uF900-\uFAFF\u{20000}-\u{2FFFF}]/u;
   const filepath = "graded-idioms-ja/dist/all.csv";
   const text = Deno.readTextFileSync(filepath);
-  for (const line of text.trimEnd().split("\n")) {
+  for (const line of text.split("\n")) {
     const word = line.split(",")[0];
     if (word.includes("々")) continue;
     const kanjis = Array.from(word).filter((char) => kanjiRegexp.test(char));
@@ -167,6 +178,7 @@ const unicodeRadical = new Kanji(UnicodeRadical);
 const unicodeStrokes = new Kanji(UnicodeStrokes);
 const radicalDB = initRadicalDB();
 const idsDB = initIDSDB();
+const unihanDB = initUnihanDB();
 const gradedVocabs = initGradedVocabs();
 const gradedIdioms = initGradedIdioms();
 const onkunDict = new Onkun();
@@ -226,6 +238,18 @@ function getIDS(kanji) {
   }
 }
 
+function getUnihan(kanji) {
+  if (kanji in unihanDB) {
+    return unihanDB[kanji];
+  } else {
+    const arr = new Array(16);
+    for (let i = 0; i < arr.length; i++) {
+      arr[i] = "";
+    }
+    return arr;
+  }
+}
+
 const result = [];
 UnicodeChart.forEach((list, i) => {
   const chart = [];
@@ -256,6 +280,7 @@ UnicodeChart.forEach((list, i) => {
       getRadicals(kanji),
       getRadicalName(kanji),
       getIDS(kanji),
+      ...getUnihan(kanji),
       info["用例"].join(" "),
       info["熟語"].join(" "),
       info["学習例"].join(" "),
@@ -263,12 +288,12 @@ UnicodeChart.forEach((list, i) => {
     chart.push(arr);
   });
   Deno.writeTextFileSync(
-    `src/glyph/${chartNames[i]}.csv`,
-    chart.map((arr) => arr.join(",")).join("\n"),
+    `src/glyph/${chartNames[i]}.tsv`,
+    chart.map((arr) => arr.join("\t")).join("\n"),
   );
   result.push(...chart);
 });
 Deno.writeTextFileSync(
-  "kanji.csv",
-  result.map((arr) => arr.join(",")).join("\n"),
+  "kanji.tsv",
+  result.map((arr) => arr.join("\t")).join("\n"),
 );
