@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="MJ文字情報一覧表の一覧（全52604字）">
+    <title>MJ文字情報一覧表 | こども漢字辞書</title>
+    <meta property="og:title" content="MJ文字情報一覧表 | こども漢字辞書">
+    <meta property="og:site_name" content="こども漢字辞書">
+    <meta property="og:description" content="MJ文字情報一覧表の一覧（全52604字）">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://marmooo.github.io/kanji-dict/favicon/apple-touch-icon.png">
+    <meta name="twitter:card" content="summary">
+    <script>
+      (function() {
+        const saved = localStorage.getItem("darkMode");
+        const prefersDark = globalThis.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = saved || (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-bs-theme", theme);
+      })();
+    </script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-F2179JXDYY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-F2179JXDYY');
+    </script>
+    <link rel="icon" type="image/png" href="/kanji-dict/favicon/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="/kanji-dict/favicon/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/kanji-dict/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/kanji-dict/favicon/site.webmanifest">
+    <link class="drop-inline-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <style>
+      .hanzi { font-size:1.5rem; white-space:nowrap; }
+      .hanzi a { text-decoration:none; }
+      .kanji-table thead th { position:sticky; top:0; z-index:1; }
+      .kanji-table th[data-sort] { cursor:pointer; }
+      .kanji-table tbody tr { content-visibility:auto; contain-intrinsic-size:auto 2rem; }
+      .chars-only tbody { display:flex; flex-wrap:wrap; }
+      .chars-only tr { display:contents; }
+      .chars-only td:not(.hanzi), .chars-only thead { display:none; }
+      .chars-only { width:100% !important; }
+      .chars-only colgroup { display:none; }
+      .chars-only td.hanzi { border:0; padding:0.1rem 0.35rem; width:auto !important; min-width:0 !important; max-width:none !important; }
+      html[data-bs-theme="dark"] .favicon { filter: invert(1) hue-rotate(180deg); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar navbar-expand">
+        <div class="container flex-wrap">
+          <a class="navbar-brand" href="/kanji-dict/">
+            <img class="favicon" alt="" src="/kanji-dict/favicon/favicon.svg" width="32" height="32">
+            こども漢字辞書
+          </a>
+          <div class="navbar-nav">
+            <button title="ダークモード切替" id="toggleDarkMode" class="fs-4 btn p-0" type="button">🌓</button>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="container">
+            <nav aria-label="パンくずリスト">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/kanji-dict/漢字表/">漢字表</a></li><li class="breadcrumb-item active" aria-current="page">MJ文字情報一覧表</li>        </ol>
+      </nav>
+            <h1>MJ文字情報一覧表</h1>
+      <p>法務省・IPAのMJ文字情報一覧表（CC BY-SA 2.1 JP、IPA著作物）です。単独の符号位置を持つ漢字52604字で、IVSのみの字は除いています。（全52604字）</p><p class="text-muted">日本の常用漢字表と共通する字は 2136字、中国の通用规范汉字表一级字と共通する字は 2671字、台湾の常用國字標準字體表と共通する字は 4796字です。</p><div class="row g-2 mb-2">
+<div class="col-auto"><input id="mjStrokes" class="form-control" type="search" placeholder="画数"></div>
+<div class="col-auto"><input id="mjOnkun" class="form-control" type="search" placeholder="音訓"></div>
+<div class="col-auto"><input id="mjRadical" class="form-control" type="search" placeholder="部首"></div>
+<div class="col-auto align-self-center" id="mjCount"></div></div>
+<div id="mjResult" class="hanzi" style="line-height:1.6;white-space:normal;word-break:break-all"></div>
+<script type="module">
+const rows = (await (await fetch("search.tsv")).text()).trimEnd().split("\n")
+  .map((line) => line.split("\t"));
+const inputs = ["mjStrokes", "mjOnkun", "mjRadical"].map((id) =>
+  document.getElementById(id)
+);
+const result = document.getElementById("mjResult");
+const count = document.getElementById("mjCount");
+function update() {
+  const [strokes, onkun, radical] = inputs.map((i) => i.value.trim());
+  if (!strokes && !onkun && !radical) {
+    result.replaceChildren();
+    count.textContent = "";
+    return;
+  }
+  const hits = rows.filter((r) =>
+    (!strokes || r[1] === strokes) &&
+    (!onkun || r[2].includes(onkun)) &&
+    (!radical || r[3].includes(radical))
+  );
+  count.textContent = hits.length + "字";
+  result.innerHTML = hits.slice(0, 5000).map((r) =>
+    '<a href="/kanji-dict/glyph/?q=' + encodeURIComponent(r[0]) + '">' +
+    r[0] + "</a>"
+  ).join(" ");
+}
+for (const input of inputs) input.addEventListener("input", update);
+</script><p><a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/1-1000/">1-1000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/1001-2000/">1001-2000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/2001-3000/">2001-3000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/3001-4000/">3001-4000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/4001-5000/">4001-5000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/5001-6000/">5001-6000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/6001-7000/">6001-7000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/7001-8000/">7001-8000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/8001-9000/">8001-9000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/9001-10000/">9001-10000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/10001-11000/">10001-11000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/11001-12000/">11001-12000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/12001-13000/">12001-13000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/13001-14000/">13001-14000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/14001-15000/">14001-15000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/15001-16000/">15001-16000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/16001-17000/">16001-17000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/17001-18000/">17001-18000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/18001-19000/">18001-19000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/19001-20000/">19001-20000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/20001-21000/">20001-21000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/21001-22000/">21001-22000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/22001-23000/">22001-23000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/23001-24000/">23001-24000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/24001-25000/">24001-25000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/25001-26000/">25001-26000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/26001-27000/">26001-27000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/27001-28000/">27001-28000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/28001-29000/">28001-29000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/29001-30000/">29001-30000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/30001-31000/">30001-31000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/31001-32000/">31001-32000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/32001-33000/">32001-33000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/33001-34000/">33001-34000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/34001-35000/">34001-35000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/35001-36000/">35001-36000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/36001-37000/">36001-37000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/37001-38000/">37001-38000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/38001-39000/">38001-39000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/39001-40000/">39001-40000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/40001-41000/">40001-41000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/41001-42000/">41001-42000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/42001-43000/">42001-43000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/43001-44000/">43001-44000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/44001-45000/">44001-45000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/45001-46000/">45001-46000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/46001-47000/">46001-47000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/47001-48000/">47001-48000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/48001-49000/">48001-49000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/49001-50000/">49001-50000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/50001-51000/">50001-51000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/51001-52000/">51001-52000</a> <a class="text-nowrap px-1" href="/kanji-dict/漢字表/MJ文字情報一覧表/52001-52604/">52001-52604</a></p><p class="text-muted small">
+  テキストデータは <a href="https://github.com/marmooo/kanji-tables" target="_blank" rel="noopener">marmooo/kanji-tables</a> の
+  <a href="https://github.com/marmooo/kanji-tables/blob/main/jp/MJ%E6%96%87%E5%AD%97%E6%83%85%E5%A0%B1%E4%B8%80%E8%A6%A7%E8%A1%A8.txt" target="_blank" rel="noopener">jp/MJ文字情報一覧表.txt</a> を利用しています。
+  音訓・画数・部首は当辞書のデータによるもので、多音字は代表的な読みのみを示します。
+</p>    </main>
+    <footer class="pt-4 alert text-center">
+      <div>
+        <a class="px-1" href="/">Home</a>
+        <a class="px-1" href="/terms/">Terms</a>
+        <a class="px-1" href="https://github.com/marmooo/kanji-dict">Contact</a>
+      </div>
+      <div class="text-muted">&copy; <a href="https://github.com/marmooo">marmooo</a>
+        / <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+      </div>
+    </footer>
+    <!-- keep classes of all pages when inlining CSS -->
+    <div class="d-none drop-inline-css breadcrumb breadcrumb-item active table table-sm table-striped table-bordered table-responsive text-nowrap list-unstyled list-inline list-inline-item alert alert-info alert-warning h2 h4 mt-4 mb-2 text-muted small form-control btn btn-outline-secondary d-flex flex-wrap gap-2 align-items-center w-auto table-hover align-middle badge text-bg-secondary text-bg-light border rounded p-3 mb-3 mb-1 h5 h3 lead fw-bold fs-5 is-invalid pagination page-item page-link active disabled row g-2 col-auto align-self-center px-1 mt-1 fs-4"></div>
+    <script>
+      document.getElementById("toggleDarkMode").onclick = () => {
+        const root = document.documentElement;
+        const theme = root.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem("darkMode", theme);
+        root.setAttribute("data-bs-theme", theme);
+      };
+    </script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-F2179JXDYY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-F2179JXDYY');
+    </script>
+  </body>
+</html>

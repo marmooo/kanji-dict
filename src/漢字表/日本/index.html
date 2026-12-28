@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="日本の漢字表の一覧（9表）">
+    <title>日本の漢字表 | こども漢字辞書</title>
+    <meta property="og:title" content="日本の漢字表 | こども漢字辞書">
+    <meta property="og:site_name" content="こども漢字辞書">
+    <meta property="og:description" content="日本の漢字表の一覧（9表）">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://marmooo.github.io/kanji-dict/favicon/apple-touch-icon.png">
+    <meta name="twitter:card" content="summary">
+    <script>
+      (function() {
+        const saved = localStorage.getItem("darkMode");
+        const prefersDark = globalThis.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = saved || (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-bs-theme", theme);
+      })();
+    </script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-F2179JXDYY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-F2179JXDYY');
+    </script>
+    <link rel="icon" type="image/png" href="/kanji-dict/favicon/favicon.png">
+    <link rel="icon" type="image/svg+xml" href="/kanji-dict/favicon/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/kanji-dict/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="/kanji-dict/favicon/site.webmanifest">
+    <link class="drop-inline-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <style>
+      .hanzi { font-size:1.5rem; white-space:nowrap; }
+      .hanzi a { text-decoration:none; }
+      .kanji-table thead th { position:sticky; top:0; z-index:1; }
+      .kanji-table th[data-sort] { cursor:pointer; }
+      .kanji-table tbody tr { content-visibility:auto; contain-intrinsic-size:auto 2rem; }
+      .chars-only tbody { display:flex; flex-wrap:wrap; }
+      .chars-only tr { display:contents; }
+      .chars-only td:not(.hanzi), .chars-only thead { display:none; }
+      .chars-only { width:100% !important; }
+      .chars-only colgroup { display:none; }
+      .chars-only td.hanzi { border:0; padding:0.1rem 0.35rem; width:auto !important; min-width:0 !important; max-width:none !important; }
+      html[data-bs-theme="dark"] .favicon { filter: invert(1) hue-rotate(180deg); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar navbar-expand">
+        <div class="container flex-wrap">
+          <a class="navbar-brand" href="/kanji-dict/">
+            <img class="favicon" alt="" src="/kanji-dict/favicon/favicon.svg" width="32" height="32">
+            こども漢字辞書
+          </a>
+          <div class="navbar-nav">
+            <button title="ダークモード切替" id="toggleDarkMode" class="fs-4 btn p-0" type="button">🌓</button>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="container">
+            <nav aria-label="パンくずリスト">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/kanji-dict/漢字表/">漢字表</a></li><li class="breadcrumb-item active" aria-current="page">日本</li>        </ol>
+      </nav>
+            <h1>日本の漢字表</h1>
+      <div class="table-responsive">
+<table class="table table-striped table-hover align-middle">
+<thead><tr><th>漢字表</th><th>策定年度</th><th>字数</th><th>説明</th><th>日本常用と共通</th><th>中国一级と共通</th><th>台湾常用と共通</th></tr></thead>
+<tbody>
+<tr>
+<td class="text-nowrap fw-bold"><a href="/kanji-dict/漢字表/当用漢字表/">当用漢字表</a></td>
+<td class="text-nowrap">1946</td>
+<td class="text-nowrap">1850字</td>
+<td>1946年に内閣告示された当用漢字表です。主字の多くは旧字体で、簡易字体の注記を併記しています。</td>
+<td class="text-nowrap">1642字</td>
+<td class="text-nowrap">1138字</td>
+<td class="text-nowrap">1592字</td>
+</tr>
+<tr>
+<td class="text-nowrap fw-bold"><a href="/kanji-dict/漢字表/当用漢字字体表/">当用漢字字体表</a></td>
+<td class="text-nowrap">1949</td>
+<td class="text-nowrap">1850字</td>
+<td>1949年に内閣告示された当用漢字字体表です。新字体と旧字体の対照333組を併記しています。</td>
+<td class="text-nowrap">1844字</td>
+<td class="text-nowrap">1176字</td>
+<td class="text-nowrap">1533字</td>
+</tr>
+<tr>
+<td class="text-nowrap fw-bold"><a href="/kanji-dict/漢字表/人名用漢字表/">人名用漢字表</a></td>
+<td class="text-nowrap">1951</td>
+<td class="text-nowrap">846字</td>
+<td>戸籍法施行規則別表第三の人名用漢字です。一の表は人名用漢字、二の表は常用漢字の異体字です。<div class="mt-1">区分: <a class="text-nowrap" href="/kanji-dict/漢字表/人名用漢字表/一の表/">一の表</a><span class="text-muted">（634字・人名用漢字）</span> <a class="text-nowrap" href="/kanji-dict/漢字表/人名用漢字表/二の表/">二の表</a><span class="text-muted">（212字・常用漢字の異体字）</span></div></td>
+<td class="text-nowrap">52字</td>
+<td class="text-nowrap">342字</td>
+<td class="text-nowrap">682字</td>
+</tr>
+<tr>
+<td class="text-nowrap fw-bold"><a href="/kanji-dict/漢字表/表外漢字字体表/">表外漢字字体表</a></td>
+<td class="text-nowrap">2000</td>
+<td class="text-nowrap">1022字</td>
+<td>2000年の文化審議会答申「表外漢字字体表」です。印刷標準字体を示し、簡易慣用字体22字を併記しています。</td>
+<td class="text-nowrap">151字</td>
+<td class="text-nowrap">402字</td>
+<td class="text-nowrap">808字</td>
+</tr>
+<tr>
+<td class="text-nowrap fw-bold"><a href="/kanji-dict/漢字表/常用漢字表/">常用漢字表</a></td>
+<td class="text-nowrap">2010</td>
+<td class="text-nowrap">2136字</td>
+<td>2010年（平成22年）に内閣告示された常用漢字表です。配当は当辞書の学年区分によるもので、字をクリックすると書き順などのページへ進みます。異体字の欄は、印刷字体と手書き字体で形が分かれる4字の別形です。</td>
+<td class="text-nowrap">2136字</td>
+<td class="text-nowrap">1327字</td>
+<td class="text-nowrap">1759字</td>
+</tr>
+<tr>
+<td class="text-nowrap fw-bold"><a href="/kanji-dict/漢字表/学年別漢字配当表/">学年別漢字配当表</a></td>
+<td class="text-nowrap">2017</td>
+<td class="text-nowrap">1026字</td>
+<td>小学校で学年ごとに配当された漢字（教育漢字）です。2017年（平成29年）公告、2020年（令和2年）から実施されています。<div class="mt-1">区分: <a class="text-nowrap" href="/kanji-dict/漢字表/学年別漢字配当表/小学1年生/">小学1年生</a><span class="text-muted">（80字・1年生で習う漢字）</span> <a class="text-nowrap" href="/kanji-dict/漢字表/学年別漢字配当表/小学2年生/">小学2年生</a><span class="text-muted">（160字・2年生で習う漢字）</span> <a class="text-nowrap" href="/kanji-dict/漢字表/学年別漢字配当表/小学3年生/">小学3年生</a><span class="text-muted">（200字・3年生で習う漢字）</span> <a class="text-nowrap" href="/kanji-dict/漢字表/学年別漢字配当表/小学4年生/">小学4年生</a><span class="text-muted">（202字・4年生で習う漢字）</span> <a class="text-nowrap" href="/kanji-dict/漢字表/学年別漢字配当表/小学5年生/">小学5年生</a><span class="text-muted">（193字・5年生で習う漢字）</span> <a class="text-nowrap" href="/kanji-dict/漢字表/学年別漢字配当表/小学6年生/">小学6年生</a><span class="text-muted">（191字・6年生で習う漢字）</span></div></td>
+<td class="text-nowrap">1026字</td>
+<td class="text-nowrap">674字</td>
+<td class="text-nowrap">865字</td>
+</tr>
+<tr>
+<td class="text-nowrap fw-bold"><a href="/kanji-dict/漢字表/異体字対照表/">異体字対照表（MJ）</a></td>
+<td class="text-nowrap">2024</td>
+<td class="text-nowrap">6944字</td>
+<td>法務省・IPAのMJ文字情報一覧表とMJ縮退マップ（CC BY-SA 2.1 JP、IPA著作物）の戸籍の親字・正字関係による異体字対照です。住基はMJ一覧表の住基ネット統一文字コード欄による照合です。</td>
+<td class="text-nowrap">1697字</td>
+<td class="text-nowrap">1638字</td>
+<td class="text-nowrap">3055字</td>
+</tr>
+<tr>
+<td class="text-nowrap fw-bold"><a href="/kanji-dict/漢字表/MJ文字情報一覧表/">MJ文字情報一覧表</a></td>
+<td class="text-nowrap">2024</td>
+<td class="text-nowrap">52604字</td>
+<td>法務省・IPAのMJ文字情報一覧表（CC BY-SA 2.1 JP、IPA著作物）です。単独の符号位置を持つ漢字52604字で、IVSのみの字は除いています。</td>
+<td class="text-nowrap">2136字</td>
+<td class="text-nowrap">2671字</td>
+<td class="text-nowrap">4796字</td>
+</tr>
+<tr>
+<td class="text-nowrap fw-bold"><a href="/kanji-dict/漢字表/新旧字体対照表/">新旧字体対照表</a></td>
+<td class="text-nowrap">—</td>
+<td class="text-nowrap">413字</td>
+<td>新字体と旧字体の対照表です。単一の公式表がないため、常用漢字表の丸括弧の康熙字典体362組を核に、当用漢字字体表の新旧対照333組、人名用漢字の字体の対、表外漢字字体表の簡易慣用字体22字をマージした415組です。✓はその組が各出典に含まれることを示します。MJ・住基・Unihanは照合結果です。MJ起因の大規模な異体字対照は別ページに分けています。</td>
+<td class="text-nowrap">376字</td>
+<td class="text-nowrap">154字</td>
+<td class="text-nowrap">104字</td>
+</tr>
+</tbody></table></div>
+    </main>
+    <footer class="pt-4 alert text-center">
+      <div>
+        <a class="px-1" href="/">Home</a>
+        <a class="px-1" href="/terms/">Terms</a>
+        <a class="px-1" href="https://github.com/marmooo/kanji-dict">Contact</a>
+      </div>
+      <div class="text-muted">&copy; <a href="https://github.com/marmooo">marmooo</a>
+        / <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+      </div>
+    </footer>
+    <!-- keep classes of all pages when inlining CSS -->
+    <div class="d-none drop-inline-css breadcrumb breadcrumb-item active table table-sm table-striped table-bordered table-responsive text-nowrap list-unstyled list-inline list-inline-item alert alert-info alert-warning h2 h4 mt-4 mb-2 text-muted small form-control btn btn-outline-secondary d-flex flex-wrap gap-2 align-items-center w-auto table-hover align-middle badge text-bg-secondary text-bg-light border rounded p-3 mb-3 mb-1 h5 h3 lead fw-bold fs-5 is-invalid pagination page-item page-link active disabled row g-2 col-auto align-self-center px-1 mt-1 fs-4"></div>
+    <script>
+      document.getElementById("toggleDarkMode").onclick = () => {
+        const root = document.documentElement;
+        const theme = root.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem("darkMode", theme);
+        root.setAttribute("data-bs-theme", theme);
+      };
+    </script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-F2179JXDYY"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-F2179JXDYY');
+    </script>
+  </body>
+</html>
