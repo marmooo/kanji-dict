@@ -1,4 +1,5 @@
 mkdir -p docs
+deno task kanji-lists-html
 deno task grade-html
 deno task onkun-html
 deno task radical-html
@@ -24,6 +25,8 @@ drop-inline-css -r src/ivd -o docs/ivd -c inline.css
 drop-inline-css src/index.html -o docs/index.html
 drop-inline-css src/glyph/index.html -o docs/glyph/index.html
 drop-inline-css src/ids/index.html -o docs/ids/index.html
+drop-inline-css -d src/漢字表/通用规范汉字表/一级字/index.html > inline.css
+drop-inline-css -r src/漢字表 -o docs/漢字表 -c inline.css
 rm inline.css
 deno run -A bundle.js ./src/index.js > docs/index.js
 minify -r docs -o .

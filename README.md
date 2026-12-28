@@ -5,22 +5,28 @@ Unicode 17.0 のすべての漢字 102,998字 + IVD 29,635字を収録してい�
 
 ## Installation
 
-- install [KanjiVG/kanjivg](https://github.com/KanjiVG/kanjivg) licensed under
+```
+bash install.sh
+```
+
+install.sh clones the following repositories:
+
+- [KanjiVG/kanjivg](https://github.com/KanjiVG/kanjivg) licensed under
   the [CC-BY-SA-3.0](https://github.com/KanjiVG/kanjivg)
-- install [marmooo/graded-vocab-ja](https://github.com/marmooo/graded-vocab-ja)
+- [marmooo/graded-vocab-ja](https://github.com/marmooo/graded-vocab-ja)
   licensed under the
   [CC-BY-4.0](https://github.com/marmooo/graded-vocab-ja/blob/main/LICENSE)
-- install
-  [marmooo/graded-idioms-ja](https://github.com/marmooo/graded-idioms-ja)
+- [marmooo/graded-idioms-ja](https://github.com/marmooo/graded-idioms-ja)
   licensed under the
   [CC-BY-4.0](https://github.com/marmooo/graded-idioms-ja/blob/main/LICENSE)
-- install [onkun](https://github.com/marmooo/onkun) licensed under the
+- [onkun](https://github.com/marmooo/onkun) licensed under the
   [MIT](https://github.com/marmooo/onkun/blob/main/LICENSE)
-- install [yi-bai/ids](https://github.com/yi-bai/ids) licensed under the
+- [yi-bai/ids](https://github.com/yi-bai/ids) licensed under the
   [MIT](https://github.com/yi-bai/ids/blob/main/LICENSE)
-- install [marmooo/cjkvi-variants](https://github.com/marmooo/cjkvi-variants)
+- [marmooo/cjkvi-variants](https://github.com/marmooo/cjkvi-variants)
   licensed under the
   [MIT](https://github.com/marmooo/cjkvi-variants/blob/master/LICENSE)
+- [marmooo/kanji-tables](https://github.com/marmooo/kanji-tables)
 
 ## Build
 
@@ -43,3 +49,5 @@ CC-BY-SA-4.0
   [MIT](https://github.com/kamichikoichi/jigmo/blob/main/README.md)
 - [古代文字フォント「春秋-tsu」](http://www.tarojiro.co.jp/kanji/shunju-tsu/)
 - [Unihan Database](https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip)
+- [marmooo/kanji-tables](https://github.com/marmooo/kanji-tables)
+  for the character lists of the kanji tables
