@@ -645,7 +645,7 @@ const regions = [
     lang: "ja",
     tables: [
       {
-        dir: "JIS X 0208",
+        dir: "JIS_X_0208",
         title: "JIS X 0208",
         year: 1978,
         short: "日本のJIS第1・第2水準",
@@ -659,7 +659,7 @@ const regions = [
         ],
       },
       {
-        dir: "JIS X 0213",
+        dir: "JIS_X_0213",
         title: "JIS X 0213",
         year: 2000,
         short: "日本のJIS第3・第4水準",
@@ -673,7 +673,7 @@ const regions = [
         ],
       },
       {
-        dir: "GB-T 2312",
+        dir: "GB-T_2312",
         title: "GB/T 2312",
         year: 1980,
         short: "中国のGB/T 2312一级・二级",
@@ -715,7 +715,7 @@ const regions = [
         ],
       },
       {
-        dir: "JIS X 0212",
+        dir: "JIS_X_0212",
         split: "strokes",
         title: "JIS X 0212",
         year: 1990,
@@ -728,7 +728,7 @@ const regions = [
         ],
       },
       {
-        dir: "KS X 1001",
+        dir: "KS_X_1001",
         split: "strokes",
         title: "KS X 1001",
         year: 1974,
@@ -741,7 +741,7 @@ const regions = [
         ],
       },
       {
-        dir: "CNS 11643",
+        dir: "CNS_11643",
         title: "CNS 11643",
         year: 1986,
         short: "台湾のCNS 11643",
@@ -772,7 +772,7 @@ const regions = [
         ],
       },
       {
-        dir: "TCVN 5773",
+        dir: "TCVN_5773",
         split: "strokes",
         title: "TCVN 5773",
         year: 1993,
@@ -784,7 +784,7 @@ const regions = [
         parts: [{ name: "", count: 2345, note: "" }],
       },
       {
-        dir: "TCVN 6056",
+        dir: "TCVN_6056",
         split: "strokes",
         title: "TCVN 6056",
         year: 1995,
@@ -796,7 +796,7 @@ const regions = [
         parts: [{ name: "", count: 3309, note: "" }],
       },
       {
-        dir: "GB/T 12345",
+        dir: "GB_T_12345",
         split: "strokes",
         title: "GB/T 12345",
         year: 1990,
@@ -808,7 +808,7 @@ const regions = [
         parts: [{ name: "", count: 2202, note: "" }],
       },
       {
-        dir: "GB/T 16500",
+        dir: "GB_T_16500",
         split: "strokes",
         title: "GB/T 16500",
         year: 1998,
@@ -820,7 +820,7 @@ const regions = [
         parts: [{ name: "", count: 3763, note: "" }],
       },
       {
-        dir: "KS X 1002",
+        dir: "KS_X_1002",
         split: "strokes",
         title: "KS X 1002",
         year: 1991,
@@ -832,7 +832,7 @@ const regions = [
         parts: [{ name: "", count: 2856, note: "" }],
       },
       {
-        dir: "VHN 01",
+        dir: "VHN_01",
         split: "strokes",
         title: "VHN 01",
         year: 1998,
@@ -844,7 +844,7 @@ const regions = [
         parts: [{ name: "", count: 3198, note: "" }],
       },
       {
-        dir: "VHN 02",
+        dir: "VHN_02",
         split: "strokes",
         title: "VHN 02",
         year: 1998,
@@ -856,7 +856,7 @@ const regions = [
         parts: [{ name: "", count: 533, note: "" }],
       },
       {
-        dir: "TCVN 6909",
+        dir: "TCVN_6909",
         split: "strokes",
         title: "TCVN 6909",
         year: 2001,
@@ -890,7 +890,7 @@ const regions = [
         parts: [{ name: "", count: 4256, note: "" }],
       },
       {
-        dir: "Kho Chữ Hán Nôm Mã Hoá",
+        dir: "Kho_Chữ_Hán_Nôm_Mã_Hoá",
         split: "strokes",
         title: "Kho Chữ Hán Nôm Mã Hoá",
         year: 2008,
