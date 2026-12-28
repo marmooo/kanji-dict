@@ -32,9 +32,7 @@ install.sh clones the following repositories:
 
 ```
 go install github.com/tdewolff/minify/v2/cmd/minify@latest
-bash install-unihan.sh
-bash install-fonts.sh
-deno task build-csv
+deno task build-tsv
 deno task [task-name]
 bash build.sh
 ```
