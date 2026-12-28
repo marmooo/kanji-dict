@@ -62,6 +62,9 @@ export async function fetchGlyph(name, index) {
   const arr = await fetchGlyphIndex(name);
   const from = arr[index];
   const to = arr[index + 1] - 1;
+  if (to < from) {
+    return undefined;
+  }
   const response = await fetch(`/kanji-dict/glyph/${name}.svg`, {
     headers: {
       "range": `bytes=${from}-${to}`,
@@ -88,7 +91,9 @@ export async function loadSVG(code) {
   if (nameIndex) {
     const [name, index] = nameIndex;
     const xml = await fetchGlyph(name, index);
-    return getSVG(xml);
+    if (xml) {
+      return getSVG(xml);
+    }
   }
 }
 

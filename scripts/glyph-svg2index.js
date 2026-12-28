@@ -1,6 +1,6 @@
 function getIndex(filePath) {
   const svg = Deno.readTextFileSync(filePath);
-  const glyphRegExp = /<glyph [^\/>]*\/>/g;
+  const glyphRegExp = /<glyph unicode="(.)"[^\/>]*\/>/gu;
   const matches = [...svg.matchAll(glyphRegExp)];
   const encoder = new TextEncoder("utf-8");
   const arr = [];
@@ -8,7 +8,7 @@ function getIndex(filePath) {
   matches.forEach((match, i) => {
     if (i > 0) {
       // fill missing glyphs
-      const code = Number(match[1]);
+      const code = match[1].codePointAt(0);
       for (let i = 1; i < code - prevCode; i++) {
         arr.push(0);
       }
@@ -19,7 +19,7 @@ function getIndex(filePath) {
       const glyphLength = encoder.encode(svg.slice(from, to)).length;
       arr.push(glyphLength);
     } else {
-      prevCode = Number(match[1]);
+      prevCode = match[1].codePointAt(0);
       const glyphLength = encoder.encode(svg.slice(0, match.index)).length;
       arr.push(glyphLength);
     }
