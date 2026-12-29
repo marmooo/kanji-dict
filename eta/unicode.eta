@@ -34,12 +34,11 @@
     <link rel="manifest" href="/kanji-dict/favicon/site.webmanifest">
     <link class="drop-inline-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
     <style>
-      <%~ it.fontFaces %>
       #table { font-size:16px; }
       #table th { width:25px; height:25px; padding:0; vertical-align:middle; }
       #table td { width:25px; height:25px; padding:0; vertical-align:middle; }
       #table th.position { width:<%= it.positionWidth %>px; }
-      #kanjiTable { font-family:jigmo,sans-serif; }
+      #kanjiTable { font-family:sans-serif; }
       #kanjiTable a { text-decoration:none; }
       html[data-bs-theme="dark"] .favicon { filter: invert(1) hue-rotate(180deg); }
     </style>
@@ -64,7 +63,7 @@
       </noscript>
       <h1><%= it.name %></h1>
       <div class="alert alert-info">
-        このページには通常文字化けする漢字が多数含まれますが、Webフォントで代替表示しているため文字化けは発生しません。
+        このページには通常文字化けする漢字が多数含まれますが、SVGで代替表示しているため文字化けは発生しません。
         代替が必要な文字は背景色を変えて表示します。
       </div>
       <p><%= it.description %>

@@ -105,7 +105,7 @@ function getKanjiPanel(graded, count) {
           html += `<details id="unicodeDetails" ${open}>
 <summary class="h4">${grades[i + 10]}</summary>
 <div class="alert alert-info">
-  以下の内容は通常文字化けする漢字が多数含まれますが、Webフォントで代替表示しているため文字化けは発生しません。
+  以下の内容は通常文字化けする漢字が多数含まれますが、SVGで代替表示しているため文字化けは発生しません。
 </div>
 <div id="unicodeList" class="${fontSize} notranslate">
 `;
@@ -129,7 +129,7 @@ function getKanjiPanel(graded, count) {
   } else {
     html += `
 <div class="alert alert-info">
-  以下の内容は通常文字化けする漢字が多数含まれますが、Webフォントで代替表示しているため文字化けは発生しません。
+  以下の内容は通常文字化けする漢字が多数含まれますが、SVGで代替表示しているため文字化けは発生しません。
 </div>`;
     html += `<div id="unicodeList" class="${fontSize} notranslate">\n`;
     Strokes.slice(count).forEach((list, i) => {
@@ -181,35 +181,6 @@ function initStrokes() {
   return arr;
 }
 
-function getFontFace(dir, from, to, i) {
-  const hexFrom = from.toString(16).toUpperCase();
-  const hexTo = to.toString(16).toUpperCase();
-  return `
-@font-face {
-  font-family:jigmo;
-  src:url("/kanji-dict/画数/${dir}/font.${i}.woff2") format("woff2");
-  font-display:swap;
-  unicode-range: U+${hexFrom}-${hexTo};
-}
-`;
-}
-
-function getFontFaces(dir, list, splitRange) {
-  let style = "#unicodeList { font-family: jigmo; }";
-  const codes = list.map((char) => char.codePointAt(0)).sort((a, b) => a - b);
-  const to = codes.at(-1);
-  for (let i = 1; i <= splitRange.length; i++) {
-    const rangeFrom = codes[splitRange[i - 1]];
-    const rangeTo = (list.length < splitRange[i])
-      ? to
-      : codes[splitRange[i]] - 1;
-    style += getFontFace(dir, rangeFrom, rangeTo, i);
-    if (to == rangeTo) break;
-  }
-  return style;
-}
-
-const splitRange = [0, 64, 128, 256, 512, 1024, 2048];
 const strokesThreshold = 35;
 const eta = new Eta({ views: ".", cache: true });
 const jkat = new Kanji(JKAT);
@@ -218,9 +189,6 @@ const Strokes = initStrokes();
 
 for (let i = 1; i < strokesThreshold; i++) {
   const graded = getGradedKanjiList(i);
-  const fontFaces = (graded[14].length < 500)
-    ? getFontFaces(`${i}画`, graded[14], splitRange)
-    : "";
   const joyoCount = JoyoStrokes[i] ? JoyoStrokes[i].length : 0;
   const jis4Count = Strokes[i]
     .filter((kanji) => jisCode.getGrade(kanji) >= 0).length;
@@ -231,7 +199,6 @@ for (let i = 1; i < strokesThreshold; i++) {
   const dir = `src/画数/${strokes}`;
   Deno.mkdirSync(dir, { recursive: true });
   const html = eta.render("eta/strokes.eta", {
-    fontFaces,
     joyoCount,
     jis4Count,
     allCount,
@@ -243,7 +210,6 @@ for (let i = 1; i < strokesThreshold; i++) {
 }
 
 const graded = Strokes.slice(strokesThreshold).flat();
-const fontFaces = getFontFaces(`${strokesThreshold}画〜`, graded, splitRange);
 const joyoCount = JoyoStrokes.slice(strokesThreshold).flat().length;
 const jis4Count = Strokes.slice(strokesThreshold)
   .map((list) => list.filter((kanji) => jisCode.getGrade(kanji) >= 0))
@@ -255,7 +221,6 @@ const kanjiPanel = getKanjiPanel(graded, strokesThreshold);
 const dir = `src/画数/${strokesThreshold}画〜`;
 Deno.mkdirSync(dir, { recursive: true });
 const html = eta.render("eta/strokes.eta", {
-  fontFaces,
   joyoCount,
   jis4Count,
   allCount,

@@ -103,7 +103,7 @@ function getKanjiPanel(graded) {
         html += `<details id="unicodeDetails" ${open}>
 <summary class="h4">${grades[i + 10]}</summary>
 <div class="alert alert-info">
-以下の内容は通常文字化けする漢字が多数含まれますが、Webフォントで代替表示しているため文字化けは発生しません。
+以下の内容は通常文字化けする漢字が多数含まれますが、SVGで代替表示しているため文字化けは発生しません。
 </div>
 <div id="unicodeList" class="fs-3 notranslate">
 `;
@@ -172,34 +172,6 @@ function initRadicalDB() {
   return arr;
 }
 
-function getFontFace(dir, from, to, i) {
-  const hexFrom = from.toString(16).toUpperCase();
-  const hexTo = to.toString(16).toUpperCase();
-  return `
-@font-face {
-  font-family:jigmo;
-  src:url("/kanji-dict/部首/${dir}/font.${i}.woff2") format("woff2");
-  font-display:swap;
-  unicode-range: U+${hexFrom}-${hexTo};
-}
-`;
-}
-
-function getFontFaces(dir, list, splitRange) {
-  let style = "#unicodeList { font-family: jigmo; }";
-  const codes = list.map((char) => char.codePointAt(0)).sort((a, b) => a - b);
-  const to = codes.at(-1);
-  for (let i = 1; i <= splitRange.length; i++) {
-    const rangeFrom = codes[splitRange[i - 1]];
-    const index = Math.min(codes.length, splitRange[i]);
-    const rangeTo = codes[index - 1];
-    style += getFontFace(dir, rangeFrom, rangeTo, i);
-    if (to == rangeTo) break;
-  }
-  return style;
-}
-
-const splitRange = [0, 64, 128, 256, 512, 1024, 2048, Infinity];
 const radicalComponents = Array.from(
   "一丨丶丿乙亅二亠人儿入八冂冖冫几凵刀力勹匕匚匸十卜卩厂厶又口囗土士夂夊夕大女子宀寸小尢尸屮山巛工己巾干幺广廴廾弋弓彐彡彳心戈戶手支攴文斗斤方无日曰月木欠止歹殳毋比毛氏气水火爪父爻爿片牙牛犬玄玉瓜瓦甘生用田疋疒癶白皮皿目矛矢石示禸禾穴立竹米糸缶网羊羽老而耒耳聿肉臣自至臼舌舛舟艮色艸虍虫血行衣襾見角言谷豆豕豸貝赤走足身車辛辰辵邑酉釆里金長門阜隶隹雨靑非面革韋韭音頁風飛食首香馬骨高髟鬥鬯鬲鬼魚鳥鹵鹿麥麻黃黍黑黹黽鼎鼓鼠鼻齊齒龍龜龠",
 );
@@ -210,9 +182,6 @@ const radicalDB = initRadicalDB();
 
 for (let i = 0; i < UnicodeRadical.length; i++) {
   const graded = getGradedKanjiList(i);
-  const fontFaces = (graded[14].length < 500)
-    ? getFontFaces(`${radicalComponents[i]}部`, graded[14], splitRange)
-    : "";
   const joyoCount = JoyoRadical[i].length;
   const jis4Count = UnicodeRadical[i]
     .filter((kanji) => jisCode.getGrade(kanji) >= 0).length;
@@ -224,7 +193,6 @@ for (let i = 0; i < UnicodeRadical.length; i++) {
   const dir = `src/部首/${radical.component}`;
   Deno.mkdirSync(dir, { recursive: true });
   const html = eta.render("eta/radical.eta", {
-    fontFaces,
     joyoCount,
     jis4Count,
     allCount,

@@ -218,42 +218,15 @@ function getTable(from, to) {
   return html;
 }
 
-function getFontFace(dir, from, to, i) {
-  const hexFrom = from.toString(16).toUpperCase();
-  const hexTo = to.toString(16).toUpperCase();
-  return `
-@font-face {
-  font-family:jigmo;
-  src:url("/kanji-dict/unicode/${dir}.${i}.woff2") format("woff2");
-  font-display:swap;
-  unicode-range: U+${hexFrom}-${hexTo};
-}
-`;
-}
-
-function getFontFaces(dir, from, to, splitRange) {
-  let style = "";
-  for (let i = 1; i <= splitRange.length; i++) {
-    const rangeFrom = from + splitRange[i - 1];
-    const rangeTo = Math.min(to, from + splitRange[i] - 1);
-    style += getFontFace(dir, rangeFrom, rangeTo, i);
-    if (to == rangeTo) break;
-  }
-  return style;
-}
-
-const splitRange = [0, 64, 128, 256, 512, 1024, 2048, Infinity];
 const eta = new Eta({ views: ".", cache: true });
 charts.forEach((chart) => {
   const dir = `src/unicode/${chart.dir}`;
   Deno.mkdirSync(dir, { recursive: true });
   const [from, to] = chart.range;
-  const fontFaces = getFontFaces(chart.dir, from, to, splitRange);
   const positionWidth = from.toString(16).length == 4 ? 50 : 60;
   const width = from.toString(16).length == 4 ? 451 : 461;
   const height = Math.ceil((to - from) / 16 + 1) * 25 + 1;
   const html = eta.render("eta/unicode.eta", {
-    fontFaces,
     positionWidth,
     width,
     height,

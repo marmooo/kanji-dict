@@ -1,5 +1,6 @@
 mkdir -p docs
 deno task kanji-lists-html
+deno task cn-html
 deno task grade-html
 deno task onkun-html
 deno task radical-html
@@ -22,6 +23,10 @@ drop-inline-css -d src/variants/URO1/index.html > inline.css
 drop-inline-css -r src/variants -o docs/variants -c inline.css
 drop-inline-css -d src/ivd/URO1/index.html > inline.css
 drop-inline-css -r src/ivd -o docs/ivd -c inline.css
+drop-inline-css -d src/拼音/a/index.html > inline.css
+drop-inline-css -r src/拼音 -o docs/拼音 -c inline.css
+drop-inline-css -d src/部首201/人/index.html > inline.css
+drop-inline-css -r src/部首201 -o docs/部首201 -c inline.css
 drop-inline-css src/index.html -o docs/index.html
 drop-inline-css src/glyph/index.html -o docs/glyph/index.html
 drop-inline-css src/ids/index.html -o docs/ids/index.html

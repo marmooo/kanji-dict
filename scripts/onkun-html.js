@@ -1,6 +1,6 @@
 import { TextLineStream } from "@std/streams";
 import { Eta } from "eta";
-import { Jinmei, JISCode, JKAT, Kanji, Unicode } from "@marmooo/kanji";
+import { Jinmei, JISCode, JKAT, Kanji } from "@marmooo/kanji";
 
 const dirNames = [
   "小1",
@@ -27,36 +27,35 @@ function kanaToHira(str) {
 function getKanjiLink(onkun, kanji) {
   const grade = jkat.getGrade(kanji);
   if (0 <= grade && grade <= 9) {
+    // Bootstrap subtle backgrounds only (stable in light/dark):
+    // 教育漢字 (grade 0-5) blue, other 常用漢字 (grade 6-9)
+    // light yellow; blue/yellow stays distinguishable for
+    // red-green color vision. JIS第4水準 is green subtle;
+    // beyond that stays plain.
+    const bg = grade <= 5
+      ? " bg-primary-subtle rounded"
+      : " bg-warning-subtle rounded";
     const url = `/kanji-dict/${dirNames[grade]}/${kanji}/`;
-    return `<a href="${url}" class="px-1"><ruby>${kanji}<rt>${onkun}</rt></ruby></a>\n`;
+    return `<a href="${url}" class="px-1${bg}"><ruby>${kanji}<rt>${onkun}</rt></ruby></a>\n`;
   } else if (jisCode.getGrade(kanji) >= 0) {
+    // Third tier: JIS第4水準 (常用外) green subtle.
     const url = `/kanji-dict/glyph/?q=${kanji}`;
-    return `<a href="${url}" class="px-1"><ruby>${kanji}<rt>${onkun}</rt></ruby></a>\n`;
+    return `<a href="${url}" class="px-1 bg-success-subtle rounded"><ruby>${kanji}<rt>${onkun}</rt></ruby></a>\n`;
   } else {
     const hex = kanji.codePointAt(0).toString(16).toUpperCase();
     const url = `/kanji-dict/glyph/?q=U+${hex}`;
-    return `<a href="${url}" class="px-1"><ruby>${kanji}<rt>${onkun}</rt></ruby></a>\n`;
+    return `<a href="${url}" class="px-1 rounded"><ruby>${kanji}<rt>${onkun}</rt></ruby></a>\n`;
   }
 }
 
-function getKanjiPanel(dict, dir) {
+function getKanjiPanel(dict) {
   let i = 0;
   let html = "";
   for (const [index, onkuns] of dict) {
-    const fontList = getFontList(onkuns);
-    let font;
-    if (fontList.length === 0) {
-      font = 0;
-    } else {
-      font = 1;
-      Deno.writeTextFileSync(dir + `/fonts/${index}.lst`, fontList);
-    }
     if (i === 0) {
-      const style = `style="font-family:jigmo_${index},sans-serif;"`;
-      html +=
-        `<details font="${font}" open><summary>${index}</summary><div ${style}>\n`;
+      html += `<details open><summary>${index}</summary><div>\n`;
     } else {
-      html += `<details font="${font}"><summary>${index}</summary><div>\n`;
+      html += `<details><summary>${index}</summary><div>\n`;
     }
     for (let i = 0; i < onkuns.length; i++) {
       const [onkun, kanji] = onkuns[i].split(" ");
@@ -133,16 +132,6 @@ async function initOnkuns() {
   return dict;
 }
 
-function getFontFace(index) {
-  return `
-@font-face {
-  font-family:jigmo_${index};
-  src:url("fonts/${index}.woff2") format("woff2");
-  font-display:swap;
-}
-`;
-}
-
 function toKanjis(dict) {
   const kanjis = [];
   for (const onkuns of dict.values()) {
@@ -170,20 +159,10 @@ function getJis4Count(kanjis, jisCode) {
   return count;
 }
 
-function getFontList(onkuns) {
-  return onkuns.map((str) => str.split(" ")[1])
-    .filter((kanji) => {
-      if (0 < jkat.getGrade(kanji)) return false;
-      if (unicode.getGrade(kanji) === 0) return false; // URO
-      return true;
-    }).join("\n");
-}
-
 const eta = new Eta({ views: ".", cache: true });
 const jkat = new Kanji(JKAT);
 const jinmei = new Kanji(Jinmei);
 const jisCode = new Kanji(JISCode);
-const unicode = new Kanji(Unicode);
 const Onkuns = await initOnkuns();
 
 const aiueos = Array.from(
@@ -199,13 +178,8 @@ for (let i = 0; i < aiueos.length; i++) {
   const joyoCount = getJoyoCount(kanjis, jinmei);
   const jis4Count = getJis4Count(kanjis, jisCode);
   const allCount = kanjis.length;
-  if (0 < allCount - jis4Count) {
-    Deno.mkdirSync(`${dir}/fonts`, { recursive: true });
-  }
-  const fontFace = getFontFace(onkuns.keys().next().value);
-  const kanjiPanel = getKanjiPanel(onkuns, dir);
+  const kanjiPanel = getKanjiPanel(onkuns);
   const html = eta.render("eta/onkun.eta", {
-    fontFace,
     joyoCount,
     jis4Count,
     allCount,
