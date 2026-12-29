@@ -34,13 +34,6 @@
     <link rel="manifest" href="/kanji-dict/favicon/site.webmanifest">
     <link class="drop-inline-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
     <style>
-      #unicodeList { font-family: jigmo; }
-@font-face {
-  font-family:jigmo;
-  src:url("/kanji-dict/画数/32画/font.1.woff2") format("woff2");
-  font-display:swap;
-  unicode-range: U+4A0A-33292;
-}
       #list a { text-decoration:none; }
       html[data-bs-theme="dark"] .favicon { filter: invert(1) hue-rotate(180deg); }
     </style>
@@ -87,7 +80,7 @@
         <details id="unicodeDetails" open>
 <summary class="h4">Unicode全漢字</summary>
 <div class="alert alert-info">
-  以下の内容は通常文字化けする漢字が多数含まれますが、Webフォントで代替表示しているため文字化けは発生しません。
+  以下の内容は通常文字化けする漢字が多数含まれますが、SVGで代替表示しているため文字化けは発生しません。
 </div>
 <div id="unicodeList" class="fs-1 notranslate">
 <a href="/kanji-dict/glyph/?q=U+4A0A" class="px-1">䨊</a>
@@ -159,6 +152,6 @@
       </div>
     </footer>
     <div class="drop-inline-css fs-1 fs-3"></div>
-    <script src="/kanji-dict/strokes.js"></script>
+    <script type="module" src="/kanji-dict/strokes.js"></script>
   </body>
 </html>

@@ -1,3 +1,5 @@
+import { JP_GLYPH_BASE, replaceRareChars } from "./font-svg.js";
+
 function toggleDarkMode() {
   const html = document.documentElement;
   const newTheme = html.getAttribute("data-bs-theme") === "dark"
@@ -6,22 +8,16 @@ function toggleDarkMode() {
   html.setAttribute("data-bs-theme", newTheme);
   localStorage.setItem("darkMode", newTheme);
 }
+document.getElementById("toggleDarkMode").onclick = toggleDarkMode;
 
-const summaries = document.getElementById("list").querySelectorAll("summary");
-for (const summary of summaries) {
-  const index = summary.textContent;
+for (
+  const summary of document.getElementById("list").querySelectorAll("summary")
+) {
   const details = summary.parentNode;
   const div = summary.nextElementSibling;
-  details.addEventListener("toggle", async () => {
-    if (details.open && !div.style.fontFamily) {
-      const font = new FontFace(
-        `jigmo_${index}`,
-        `url(fonts/${index}.woff2)`,
-      );
-      document.fonts.add(await font.load());
-      div.style.fontFamily = `jigmo_${index},sans-serif`;
-    }
-  });
+  const run = () => {
+    if (details.open) replaceRareChars(div, JP_GLYPH_BASE);
+  };
+  details.addEventListener("toggle", run);
+  run();
 }
-
-document.getElementById("toggleDarkMode").onclick = toggleDarkMode;

@@ -34,39 +34,11 @@
     <link rel="manifest" href="/kanji-dict/favicon/site.webmanifest">
     <link class="drop-inline-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
     <style>
-      
-@font-face {
-  font-family:jigmo;
-  src:url("/kanji-dict/unicode/CI.1.woff2") format("woff2");
-  font-display:swap;
-  unicode-range: U+F900-F93F;
-}
-
-@font-face {
-  font-family:jigmo;
-  src:url("/kanji-dict/unicode/CI.2.woff2") format("woff2");
-  font-display:swap;
-  unicode-range: U+F940-F97F;
-}
-
-@font-face {
-  font-family:jigmo;
-  src:url("/kanji-dict/unicode/CI.3.woff2") format("woff2");
-  font-display:swap;
-  unicode-range: U+F980-F9FF;
-}
-
-@font-face {
-  font-family:jigmo;
-  src:url("/kanji-dict/unicode/CI.4.woff2") format("woff2");
-  font-display:swap;
-  unicode-range: U+FA00-FAD9;
-}
       #table { font-size:16px; }
       #table th { width:25px; height:25px; padding:0; vertical-align:middle; }
       #table td { width:25px; height:25px; padding:0; vertical-align:middle; }
       #table th.position { width:50px; }
-      #kanjiTable { font-family:jigmo,sans-serif; }
+      #kanjiTable { font-family:sans-serif; }
       #kanjiTable a { text-decoration:none; }
       html[data-bs-theme="dark"] .favicon { filter: invert(1) hue-rotate(180deg); }
     </style>
@@ -91,7 +63,7 @@
       </noscript>
       <h1>CJK互換漢字</h1>
       <div class="alert alert-info">
-        このページには通常文字化けする漢字が多数含まれますが、Webフォントで代替表示しているため文字化けは発生しません。
+        このページには通常文字化けする漢字が多数含まれますが、SVGで代替表示しているため文字化けは発生しません。
         代替が必要な文字は背景色を変えて表示します。
       </div>
       <p>Unicode のブロックの1つである CJK互換漢字に収録されている文字の一覧です。      CJK互換漢字は基本多言語面 (第0面) の U+F900-FAD9 の範囲に定義されています。      このページは Unicode 17.0 に準拠しています。

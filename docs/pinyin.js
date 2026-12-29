@@ -1,0 +1,1 @@
+import{CN_GLYPH_BASE,replaceRareChars}from"./font-svg.js";for(const n of document.getElementById("list").querySelectorAll("summary")){const e=n.parentNode,s=e.querySelector("div"),t=()=>{e.open&&replaceRareChars(s,CN_GLYPH_BASE)};e.addEventListener("toggle",t),t()}

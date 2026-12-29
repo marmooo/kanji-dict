@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拼音 - こども漢字辞書</title>
+<link class="drop-inline-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+<link rel="icon" type="image/svg+xml" href="/kanji-dict/favicon/favicon.svg">
+<style>
+html[data-bs-theme="dark"] .favicon { filter: invert(1) hue-rotate(180deg); }
+#list { line-height:1.8; }
+</style>
+<script>
+(function() {
+  const saved = localStorage.getItem("darkMode");
+  const prefersDark = globalThis.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.setAttribute("data-bs-theme", saved || (prefersDark ? "dark" : "light"));
+})();
+</script>
+</head>
+<body data-glyph-base="/kanji-dict/glyph">
+<header>
+<nav class="navbar navbar-expand">
+<div class="container flex-wrap">
+<a class="navbar-brand" href="/kanji-dict/">
+<img class="favicon" alt="" src="/kanji-dict/favicon/favicon.svg" width="32" height="32">
+こども漢字辞書
+</a>
+<div class="navbar-nav">
+<button title="ダークモード切替" id="toggleDarkMode" class="fs-4 btn p-0" type="button">🌓</button>
+</div>
+</div>
+</nav>
+</header>
+<main class="container py-3">
+<h1>拼音</h1>
+<div class="fs-4"><a class="px-1 text-nowrap" href="/kanji-dict/拼音/a/">a</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/b/">b</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/c/">c</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/d/">d</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/e/">e</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/f/">f</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/g/">g</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/h/">h</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/j/">j</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/k/">k</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/l/">l</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/m/">m</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/n/">n</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/o/">o</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/p/">p</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/q/">q</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/r/">r</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/s/">s</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/t/">t</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/w/">w</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/x/">x</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/y/">y</a>
+<a class="px-1 text-nowrap" href="/kanji-dict/拼音/z/">z</a></div>
+</main>
+<footer class="pt-4 alert text-center">
+<div>
+<a class="px-1" href="/">Home</a>
+<a class="px-1" href="/terms/">Terms</a>
+<a class="px-1" href="https://github.com/marmooo/kanji-dict">Contact</a>
+</div>
+<div class="text-muted">&copy; <a href="https://github.com/marmooo">marmooo</a>
+/ <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+</div>
+</footer>
+<script>
+document.getElementById("toggleDarkMode").onclick = () => {
+  const html = document.documentElement;
+  const theme = html.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+  html.setAttribute("data-bs-theme", theme);
+  localStorage.setItem("darkMode", theme);
+};
+</script>
+
+</body>
+</html>

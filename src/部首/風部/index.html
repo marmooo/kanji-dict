@@ -34,34 +34,6 @@
     <link rel="manifest" href="/kanji-dict/favicon/site.webmanifest">
     <link class="drop-inline-css" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
     <style>
-      #unicodeList { font-family: jigmo; }
-@font-face {
-  font-family:jigmo;
-  src:url("/kanji-dict/部首/風部/font.1.woff2") format("woff2");
-  font-display:swap;
-  unicode-range: U+4AF8-98D3;
-}
-
-@font-face {
-  font-family:jigmo;
-  src:url("/kanji-dict/部首/風部/font.2.woff2") format("woff2");
-  font-display:swap;
-  unicode-range: U+98D4-295CE;
-}
-
-@font-face {
-  font-family:jigmo;
-  src:url("/kanji-dict/部首/風部/font.3.woff2") format("woff2");
-  font-display:swap;
-  unicode-range: U+295D0-2964F;
-}
-
-@font-face {
-  font-family:jigmo;
-  src:url("/kanji-dict/部首/風部/font.4.woff2") format("woff2");
-  font-display:swap;
-  unicode-range: U+29650-332D0;
-}
       #list a { text-decoration:none; }
       html[data-bs-theme="dark"] .favicon { filter: invert(1) hue-rotate(180deg); }
     </style>
@@ -149,7 +121,7 @@
 <details id="unicodeDetails" open>
 <summary class="h4">Unicode全漢字</summary>
 <div class="alert alert-info">
-以下の内容は通常文字化けする漢字が多数含まれますが、Webフォントで代替表示しているため文字化けは発生しません。
+以下の内容は通常文字化けする漢字が多数含まれますが、SVGで代替表示しているため文字化けは発生しません。
 </div>
 <div id="unicodeList" class="fs-3 notranslate">
 <a href="/kanji-dict/glyph/?q=U+4AF8" class="px-1">䫸</a>
@@ -586,6 +558,6 @@
         / <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
       </div>
     </footer>
-    <script src="/kanji-dict/radical.js"></script>
+    <script type="module" src="/kanji-dict/radical.js"></script>
   </body>
 </html>
