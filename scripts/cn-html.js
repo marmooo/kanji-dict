@@ -132,7 +132,7 @@ for (const level of ["二级", "三级"]) {
 }
 
 // Rare chars (outside 通用规范汉字表) load as SVG from
-// web-cn-fonts via glyph-loader (src/font-svg.js).
+// /kanji-dict/glyph via glyph-loader (src/font-svg.js).
 function isRare(kanji) {
   return !basic.has(kanji) && !common.has(kanji) && !general.has(kanji);
 }

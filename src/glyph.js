@@ -367,8 +367,7 @@ async function fetchIvdIndex(name) {
 // Same byte-range scheme as fetchGlyphIndex()/fetchGlyph() above, but
 // against src/ivd/ (e.g. src/ivd/URO1.svg) rather than src/glyph/ —
 // IVD variant glyphs live alongside the IVD preview pages
-// (src/ivd/URO1/index.html), the same way src/unicode/'s block fonts
-// (src/unicode/URO1.3.woff2) sit next to its own preview pages.
+// (src/ivd/URO1/index.html).
 const ivdGlyphIndexCache = {};
 
 async function fetchIvdGlyphIndex(name) {

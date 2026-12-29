@@ -10,9 +10,7 @@
 //     shape as src/glyph/URO1.svg etc.) — living in src/ivd/, right
 //     alongside the IVD preview pages (src/ivd/URO1/index.html), so
 //     there's no need for the base-kanji glyph files' plain block
-//     names to be disambiguated with a prefix; same layout as
-//     src/unicode/'s own block fonts (src/unicode/URO1.3.woff2)
-//     sitting next to src/unicode/URO1/index.html. A block only gets
+//     names to be disambiguated with a prefix. A block only gets
 //     a ".N" chunk suffix (URO2.1.svg, URO2.2.svg, ...) if it still
 //     needed to be split further; otherwise it's just {block}.svg.
 //     Run ivd-svg2index.js afterwards to generate the matching .idx

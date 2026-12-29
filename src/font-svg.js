@@ -1,7 +1,6 @@
 // Replace rare kanji (outside URO, prone to mojibake) with inline
-// SVG glyphs loaded via glyph-loader from web-jp-fonts /
-// web-cn-fonts (svg + .svg.idx, Range fetch). Replaces the former
-// per-page woff2 subset caches.
+// SVG glyphs loaded via glyph-loader from /kanji-dict/glyph
+// (svg + .svg.idx, Range fetch).
 import { CN_GLYPH_BASE, JP_GLYPH_BASE, loadSVGs } from "./glyph-loader.js";
 
 export { CN_GLYPH_BASE, JP_GLYPH_BASE };
